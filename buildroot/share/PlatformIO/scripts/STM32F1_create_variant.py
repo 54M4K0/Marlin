@@ -27,7 +27,16 @@ if pioutil.is_pio_build():
 
         if variant_dir.is_dir():
             import shutil
-            shutil.rmtree(variant_dir)
+            import time
+            for i in range(5):
+                try:
+                    shutil.rmtree(variant_dir)
+                    break
+                except PermissionError as e:
+                    if i < 4:
+                        time.sleep(0.5)
+                    else:
+                        raise e
 
         if not variant_dir.is_dir():
             variant_dir.mkdir()
